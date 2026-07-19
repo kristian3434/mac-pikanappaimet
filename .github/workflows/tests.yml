@@ -1,0 +1,28 @@
+name: Testit
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    env:
+      PIKANAPPAIMET_ENABLE_LIVE_API: "0"
+    steps:
+      - name: Nouda lähdekoodi
+        uses: actions/checkout@v4
+
+      - name: Ota Python käyttöön
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Tarkista syntaksi
+        run: python3 -m py_compile pikanappaimet.py
+
+      - name: Suorita testit
+        run: python3 -m unittest discover -s tests -v
